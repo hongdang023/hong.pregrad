@@ -126,7 +126,7 @@ function setupIntroScreen() {
   const isMobile = window.innerWidth < 768;
   const videoEl = document.getElementById("intro-video");
   if (videoEl) {
-    videoEl.src = isMobile ? "/B_Input/Website (mobile).mp4" : "/B_Input/Website (laptop).mp4";
+    videoEl.src = isMobile ? "/assets/intro_mobile.mp4" : "/assets/intro_laptop.mp4";
   }
 
   // Set correct Section 2 photo paths based on device size
@@ -154,47 +154,7 @@ function setupIntroScreen() {
   }
 }
 
-// 2. Responsive Hero SVG loader
-function loadHeroSvg() {
-  const container = document.getElementById("hero-svg-container");
-  if (!container) return;
-
-  const isMobile = window.innerWidth < 768;
-  const svgPath = isMobile ? "/assets/mobile_4.svg" : "/assets/laptop_1.svg";
-  
-  // Set correct Section 2 photo paths based on device size
-  const sqPhoto = document.getElementById("photo-sq");
-  const vertPhoto = document.getElementById("photo-vert");
-  if (isMobile && sqPhoto && vertPhoto) {
-    sqPhoto.src = "/assets/mobile_photo_square.jpg";
-    vertPhoto.src = "/assets/mobile_photo_vertical.jpg";
-  }
-
-  fetch(svgPath)
-    .then(response => {
-      if (!response.ok) throw new Error("SVG load failed");
-      return response.text();
-    })
-    .then(svgText => {
-      container.innerHTML = svgText;
-      animateHeroElements();
-    })
-    .catch(err => {
-      console.error("Error loading Hero SVG:", err);
-      // Fallback plain layout if SVG fails
-      container.innerHTML = `
-        <div style="padding: 100px 20px; text-align: center;">
-          <h1 style="font-family: var(--font-title); font-size: 4rem; color: var(--color-secondary);">PRE GRAD</h1>
-          <h2 style="font-family: var(--font-sans); font-size: 1.8rem; margin-top: 15px; background: var(--color-primary); display: inline-block; padding: 10px 20px; border: var(--border-thick);">You are invited!</h2>
-        </div>
-      `;
-    });
-}
-
-// 3. GSAP animations (removed inside hero, now handling scroll only)
-function animateHeroElements() {
-  // Kept for backward compatibility if needed elsewhere
-}
+// Removed Hero SVG loader since we use videos
 
 // 4. Audio Player Manager
 function setupAudioPlayer() {
