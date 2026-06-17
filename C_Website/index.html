@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lễ Tốt Nghiệp của Hồng 🎓 | Bạn được mời!</title>
+  <meta name="description" content="Chào mừng bạn đến với Lễ Tốt Nghiệp của Hồng. Xem thông tin chi tiết sự kiện, concept chụp ảnh và xác nhận tham dự (RSVP) tại đây nhé!">
+  <link rel="stylesheet" href="/src/styles/design-system.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="/src/js/main.js" defer></script>
+</head>
+<body class="locked">
+
+  <!-- Intro Screen (2-Screen Flow) -->
+  <section id="intro-screen">
+    <video id="intro-video" autoplay loop muted playsinline>
+      <!-- Source injected by JS based on device width -->
+    </video>
+    <div class="intro-overlay"></div>
+    <div class="intro-content">
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <h2 class="intro-subtitle">Pre-Graduation</h2>
+        <h1 class="intro-title">Lễ Tốt Nghiệp của Hồng</h1>
+      </div>
+      <button id="btn-open-invite" class="intro-cta">Mở Thiệp Mời 💌</button>
+    </div>
+  </section>  <!-- Page Loader -->
+  <div id="loader">
+    <div class="loader-spinner"></div>
+    <h2 style="font-family: 'Outfit', sans-serif; font-weight: 800; color: #1e1e1e; letter-spacing: 1px;">PRE-GRAD...</h2>
+    <p style="font-family: 'Space Grotesk', sans-serif; color: #666; margin-top: 5px;">Đang chuẩn bị thiệp mời cho bạn</p>
+  </div>
+
+  <!-- Music Toggle Button -->
+  <button id="music-toggle" class="audio-control" aria-label="Bật/Tắt Nhạc Nền">
+    <!-- Play Icon (Default) -->
+    <svg id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+    <!-- Pause Icon (Hidden by default) -->
+    <svg id="icon-pause" viewBox="0 0 24 24" style="display: none;">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  </button>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2091/2091-84.wav" type="audio/wav"> <!-- Temporary energetic placeholder -->
+    Trình duyệt của bạn không hỗ trợ phát nhạc.
+  </audio>
+
+  <!-- Main Container -->
+  <main id="app">
+
+    <!-- Section 1: Lời Mời & Câu Chuyện -->
+    <section id="story">
+      <div class="collage-container" style="display: flex; justify-content: center;">
+        
+        <div class="collage-text" style="max-width: 800px; width: 100%;">
+          <div class="retro-card" style="text-align: center;">
+            <span class="badge-concept" style="align-self: center;">Lời Mời</span>
+            <h2 class="retro-title" id="invitation-greeting" style="margin-top: 15px;">Thân gửi bạn,</h2>
+            <div id="invitation-body" class="retro-p" style="white-space: pre-line; line-height: 1.8;">
+              Hồng xin mời bạn đến tham gia chụp hình buổi Pre-Graduation. Hồng đã ấp ủ việc chụp choẹt này từ tít những ngày đang viết khoá luận (Ý là khoá luận chưa xong nhưng đã máu muốn lên guest list rồi chụp ảnh tốt nghiệp rồi :)))).
+
+              Những trải nghiệm gần đây giúp Hồng nhận ra rằng Hồng tiến xa được như vậy chính là nhờ những mối nhân duyên với các anh chị em bè bạn xung quanh. Bởi ở bên mọi người, Hồng là chính Hồng thui, chả cần giả vờ là ai khác.
+
+              Đây tạm coi là cột mốc to to đánh dấu trên hành trình trưởng thành của Hồng, giúp Hồng nhận ra aha ra là mình vẫn còn trẻ trung lắm ấy, mới là em sinh viên 22 tuổi chuẩn bị ra trường thôi mà. Đây và cũng là lần đầu trong đời book hẳn photoshoot cá nhân luôn, nên run phết. Nên mời bạn đến run cùng Hồng.
+
+              Concept của buổi này là "Not Your Typical Graduation", chả có dress code gì cả, mỗi người là một màu sắc và cứ tự nhiên là mình nhất có thể là quá okie rồi ^^
+
+              Mong được gặp bạn tại buổi chụp nhé &lt;3
+
+              Thân mến,
+              Hồng
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Thông Tin Sự Kiện -->
+    <section id="details">
+      <div class="retro-card" style="max-width: 800px; width: 100%; text-align: center; margin-bottom: 40px; background: var(--color-white);">
+        <span class="badge-concept" style="background: var(--color-green);">Thời Gian & Địa Điểm</span>
+        <h2 class="retro-title">Thông Tin Chụp Ảnh</h2>
+        <p class="retro-p" style="font-weight: 600; font-size: 1.3rem;">Chủ Nhật, ngày 21/06/2026 | 14h00 - 18h00</p>
+        <p class="retro-p">Địa điểm: Trường Đại học Kinh tế Quốc dân (NEU)</p>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="map-container" style="position: relative;">
+        <iframe 
+          src="https://maps.google.com/maps?q=Trường+Đại+học+Kinh+tế+Quốc+dân&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+          width="100%" 
+          height="450" 
+          style="border: var(--border-thick); border-radius: 12px; box-shadow: 6px 6px 0px var(--color-dark);" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <a href="https://maps.app.goo.gl/qP6NTD8KmbPwKjUH6" target="_blank" style="position: absolute; top: 10px; left: 10px; background: white; padding: 8px 15px; border-radius: 4px; font-weight: bold; color: #1a73e8; text-decoration: none; border: 1px solid #ccc; box-shadow: 0 2px 4px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 5px;">
+          Mở trong Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 4: Góc Chuẩn Bị -->
+    <section id="prep" style="background: rgba(252, 202, 70, 0.08);">
+      <div class="retro-card" style="max-width: 700px; width: 100%; text-align: center;">
+        <span class="badge-concept" style="background: var(--color-secondary);">Outfit & Poses</span>
+        <h2 class="retro-title">Góc Chuẩn Bị</h2>
+        <p class="retro-p">Để buổi chụp hình lên màu đồng điệu và đẹp mắt nhất, mọi người có thể tham khảo Dress code màu sắc phối hợp hoặc các kiểu tạo dáng độc lạ trên bảng ý tưởng nhé!</p>
+        
+        <a href="https://canva.link/y8yp0nd038yc9c0" target="_blank" class="cta-button" id="canva-link">
+          Xem gợi ý tạo dáng & Concept (Canva)
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQs -->
+    <section id="faq">
+      <div class="retro-card" style="max-width: 800px; width: 100%; text-align: center; margin-bottom: 30px;">
+        <span class="badge-concept">FAQs</span>
+        <h2 class="retro-title">Lưu Ý Quan Trọng</h2>
+        <p class="retro-p">Giải đáp một số câu hỏi thường gặp khi đến chụp hình tại NEU.</p>
+      </div>
+
+      <div class="accordion">
+        
+        <div class="accordion-item">
+          <div class="accordion-header">Cổng vào & chỗ gửi xe thế nào hả Hồng?</div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              Bạn hãy đi vào bằng <strong>cổng Trần Đại Nghĩa</strong> hoặc <strong>cổng Phố Vọng</strong> nhé. Cổng Giải Phóng chỉ cho ô tô đi vào. 
+              Ngay đối diện hai cổng này đều có bãi gửi xe máy cực kỳ rộng rãi và thuận tiện.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Đến nơi làm sao tìm được Hồng giữa biển người?</div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              Khuôn viên NEU rất rộng, nên khi vừa tới cổng hoặc nhà A1, bạn cứ gọi điện trực tiếp cho Hồng qua số <strong>0985.679.417</strong> hoặc nhắn tin Messenger/Zalo nhé. Hồng sẽ cử bạn ra đón hoặc định vị vị trí nhóm chụp lúc đó nha!
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Hồng thích quà hay hoa gì để bạn chuẩn bị?</div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              Sự hiện diện của bạn cùng một nụ cười rạng rỡ chính là món quà quý giá nhất đối với Hồng rồi! Nếu muốn chuẩn bị, một nhành hoa nhỏ xinh xắn hoặc chỉ cần mang năng lượng vui tươi đến chụp hình kỷ niệm cùng Hồng là đủ rồi nha.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 6: RSVP Form -->
+    <section id="rsvp" style="background: rgba(69, 123, 157, 0.05);">
+      <div class="retro-card" style="max-width: 600px; width: 100%; text-align: center; margin-bottom: 30px;">
+        <span class="badge-concept" style="background: var(--color-blue); color: white;">RSVP</span>
+        <h2 class="retro-title" id="invitation-text">Xác Nhận Tham Dự</h2>
+        <p class="retro-p">Bạn hãy điền thông tin bên dưới để Hồng chuẩn bị nước uống và lịch trình đón tiếp được chu đáo nhất nhé!</p>
+      </div>
+
+      <form id="rsvp-form" class="rsvp-form">
+        <div class="form-group">
+          <label for="guest-status">Trạng thái tham dự:</label>
+          <select id="guest-status" class="form-control" required>
+            <option value="" disabled selected>-- Bạn có đến chung vui không? --</option>
+            <option value="Đi">Chắc chắn đi!</option>
+            <option value="Đi muộn">Đi nhưng sẽ đến muộn chút</option>
+            <option value="Không đi">Tiếc quá, mình bận mất rồi :(</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-email">Địa chỉ Email:</label>
+          <input type="email" id="guest-email" class="form-control" placeholder="Nhập email để nhận lịch hẹn..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-time">Khung giờ bạn dự kiến đến?</label>
+          <select id="guest-time" class="form-control" required>
+            <option value="" disabled selected>-- Chọn khung giờ đến --</option>
+            <option value="14h00 - 15h00">14h00 - 15h00</option>
+            <option value="15h00 - 16h00">15h00 - 16h00</option>
+            <option value="16h00 - 17h00">16h00 - 17h00</option>
+            <option value="17h00 - 18h00">17h00 - 18h00</option>
+          </select>
+        </div>
+
+        <button type="submit" class="cta-button" style="margin-top: 10px; width: 100%;">
+          Xác Nhận Tham Gia
+        </button>
+      </form>
+    </section>
+
+    <!-- Section 7: Ai sẽ đến? -->
+    <section id="guestlist">
+      <div class="retro-card" style="max-width: 800px; width: 100%; text-align: center; margin-bottom: 30px;">
+        <span class="badge-concept" style="background: var(--color-green);">Guest List</span>
+        <h2 class="retro-title">Ai Sẽ Đến Chung Vui?</h2>
+        <p class="retro-p">Danh sách những khách mời cùng nhóm với bạn để mọi người tiện rủ nhau đi chung. <br><span style="font-size: 0.9em; opacity: 0.8;">(Note nhỏ: Ai cũng được mời giống bạn nha, đây chỉ là danh sách nhóm bạn thui!)</span></p>
+      </div>
+
+      <!-- Guest Grid (Filtered automatically by ID) -->
+
+      <!-- Guest Grid -->
+      <div class="guest-grid" id="guest-grid-container">
+        <!-- Guest cards will be dynamically rendered here -->
+        <div class="guest-card" style="--random-rotation: 0.2;">Chờ mọi người RSVP...</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p style="font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; font-weight: bold;">
+        Rất mong được gặp bạn tại lễ tốt nghiệp của Hồng!
+      </p>
+      <button class="footer-btn" id="back-to-top">Lên Đầu Trang</button>
+      <p style="font-family: var(--font-mono); font-size: 0.9rem; opacity: 0.6; margin-top: 20px;">
+        © 2026 Pregrad. Designed with ❤️ by Hong & Antigravity
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Success Modal Overlay -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 class="modal-title">Cảm Ơn Bạn! 🎉</h3>
+      <p class="retro-p" style="font-weight: bold; font-size: 1.2rem; color: var(--color-green);">Xác nhận tham gia RSVP thành công!</p>
+      <p class="retro-p">Hồng đã ghi nhận thông tin của bạn. Lịch chụp ảnh và hướng dẫn chi tiết cũng sẽ được chuẩn bị sẵn sàng.</p>
+      
+      <a href="#" id="gcal-btn" target="_blank" class="modal-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7v-5z"/>
+        </svg>
+        Thêm vào Google Calendar của tôi
+      </a>
+      
+      <button class="modal-btn" id="close-modal" style="background: #e0e0e0; color: #333; margin-left: 10px; box-shadow: 3px 3px 0px #333;">
+        Đóng lại
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>
