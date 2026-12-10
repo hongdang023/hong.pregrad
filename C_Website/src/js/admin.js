@@ -100,10 +100,7 @@ function setupAdminAuth() {
       fetch("/api/guests")
         .then(res => res.ok ? res.json() : [])
         .then(data => {
-          rsvpGuests = data && data.length > 0 ? data : [
-            { id: "MO8", name: "Quang Minh", email: "quang@gmail.com", status: "Đi", slot: "14h00 - 15h00", timestamp: new Date().toISOString() },
-            { id: "BRO2", name: "Ngô Linh", email: "linh@gmail.com", status: "Đi muộn", slot: "15h00 - 16h00", timestamp: new Date().toISOString() }
-          ];
+          rsvpGuests = data && data.length > 0 ? data : [];
           renderDashboard();
         }).catch(() => {
           rsvpGuests = [];
